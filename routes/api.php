@@ -51,10 +51,7 @@ Route::get('/auth/google/callback', [socialAuthController::class, 'handleCallbac
 // Protected Routes
 Route::middleware('auth:api')->group(function () {
     // Users
-    // Route::get('/user', [UsersContoller::class, 'authUser']);
-    Route::get('/user', function () {
-    return response()->json(['message' => 'ok']);
-});
+    Route::get('/user', [UsersContoller::class, 'authUser']);
     Route::middleware('checkAdmin')->controller(UsersContoller::class)->group(function () {
         Route::get('/users', 'GetUsers');
         Route::get('/user/{id}', 'getUser');
